@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theme Market Layout</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body{
+    font-family: "Poppins","Inter";
+    margin: 0;
+    overflow-x: hidden;
+    background-color: #eef1fb;
+}
+
+    .header {
+      background-color: #431A97;
+      padding: 20px 40px;
+      font-size: 32px;
+      font-weight: bold;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: serif !important;
+      font-style:italic;
+    }
+
+    .close-btn {
+      font-size: 38px;
+      cursor: pointer;
+    }
+
+    .container {
+      text-align: center;
+      margin-top: 70px;
+      position: relative;
+    }
+
+    /* ===== SUCCESS CIRCLE ===== */
+    .success-circle {
+      width: 190px;
+      height: 190px;
+      background: #32c655;
+      border-radius: 50%;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .checkmark {
+      width: 90px;
+      height: 45px;
+      border-left: 15px solid white;
+      border-bottom: 15px solid white;
+      transform: rotate(-45deg);
+      border-radius: 5px;
+      animation: tick 1.3s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes tick {
+      0% { width: 0; height: 0; opacity: 1; }
+      40% { width: 0; height: 45px; }
+      100% { width: 90px; height: 45px; opacity: 1; }
+    }
+
+    .confetti-box {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      opacity: 0;
+      animation: burst 2s ease-out infinite;
+    }
+
+    .c1 { background: #00C8FF; }
+    .c2 { background: #FC3FB3; }
+    .c3 { background: #FFD43B; }
+    .c4 { background: #3A7BFF; }
+    .c5 { background: #FF7A29; }
+    .c6 { background: #3AFF9A; }
+
+    @keyframes burst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) rotate(360deg) scale(0.3);
+      }
+    }
+
+    .title {
+      font-size: 42px;
+      font-weight: 700;
+      margin-top: 40px;
+    }
+
+    .sub {
+      font-size: 22px;
+      margin-top: -5px;
+    }
+
+     h2 {
+      font-weight: 600;
+      margin-top: 40px;
+      margin-bottom: 30px;
+    }
+
+    .details-card {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 25px;
+      width: 55%;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .label-text {
+      font-size: 26px;
+      font-weight: 600;
+      color: #b9b3b3;
+    }
+
+    .value-text {
+      font-size: 28px;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .value-success {
+      color: #2F9D41;
+      font-weight: 700;
+    }
+
+    .btn-home {
+      background: #4c9e15;
+      padding: 12px 40px;
+      font-size: 20px;
+      border-radius: 12px;
+      color: white;
+      border: none;
+      font-weight: bold;
+      box-shadow: 0 8px 8px rgba(0,0,0,0.6);
+    }
+
+    .btn-home:hover {
+      box-shadow: none;
+    }
+
+    @media (max-width: 768px) {
+      .details-card {
+        width: 95%;
+        padding: 30px;
+      }
+      .label-text, .value-text {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    Thememarket
+    <span class="close-btn">✕</span>
+  </div>
+
+  <div class="container">
+
+    <div class="confetti-box" id="confettiBox"></div>
+
+    <div class="success-circle">
+        <div class="checkmark"></div>
+    </div>
+
+    <h1 class="title">Payment Successful</h1>
+    <p class="sub">Successful Paid <b>US$ 191.00</b></p>
+  </div>
+
+  <script>
+    const box = document.getElementById("confettiBox");
+
+    function createConfetti() {
+      const colors = ["c1", "c2", "c3", "c4", "c5", "c6"];
+
+      for (let i = 0; i < 14; i++) {
+        let piece = document.createElement("div");
+        piece.classList.add("confetti");
+
+        piece.classList.add(colors[Math.floor(Math.random() * colors.length)]);
+
+        piece.style.setProperty("--x", (Math.random() * 400 - 200) + "px");
+        piece.style.setProperty("--y", (Math.random() * 400 - 200) + "px");
+
+        piece.style.animationDelay = (Math.random() * 1.8) + "s";
+
+        box.appendChild(piece);
+      }
+    }
+
+    createConfetti();
+  </script>
+
+  <h2 class="text-center">Payment Details</h2>
+
+  <div class="details-card">
+
+    <div class="row mb-4">
+      <div class="col-6 label-text">Transaction ID</div>
+      <div class="col-6 value-text text-end">356144228732</div>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-6 label-text">Date</div>
+      <div class="col-6 value-text text-end">21 May 2025</div>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-6 label-text">Type of Transaction</div>
+      <div class="col-6 value-text text-end">Credit Card</div>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-6 label-text">Amount</div>
+      <div class="col-6 value-text text-end">US$ 191.00</div>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-6 label-text">Tax%</div>
+      <div class="col-6 value-text text-end">$90</div>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-6 label-text">Status</div>
+      <div class="col-6 value-text value-success text-end">Success</div>
+    </div>
+
+  </div>
+
+  <div class="text-center my-5">
+    <a href="home.html">
+      <button class="btn-home">Back to Home</button>
+    </a>
+  </div>
+
+</body>
+</html>

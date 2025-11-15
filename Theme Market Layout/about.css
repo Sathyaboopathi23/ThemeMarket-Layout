@@ -1,0 +1,123 @@
+.hero-section {
+    background: url("images/b62cd5225851605.Y3JvcCw1NzUzLDQ1MDAsMTI4LDA.jpg") center/cover no-repeat;
+    height: 90vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dark-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(34, 0, 86, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+.hero-content {
+    position: relative;
+    color: white;
+    z-index: 10;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 35px;
+   
+}
+
+.search-wrapper {
+    width: 100%;
+}
+
+.search-box {
+    background: white;
+    padding: 8px;
+    border-radius: 15px;
+    width: 550px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.search-input {
+    border: none;
+    border-radius: 50px;
+    box-shadow: none;
+    padding-left: 20px;
+    font-size: 16px;
+}
+
+.search-input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.search-btn {
+    background: #6cc24a;
+    color: white;
+    font-weight: 600;
+    border-radius: 15px;
+    padding: 10px 25px;
+}
+
+.search-btn:hover {
+    background: #5db33e;
+}
+
+.stats-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 4px 4px 16px rgba(0,0,0,0.5);
+    border: 2px solid rgb(183, 185, 186);
+    aspect-ratio: 4/3;
+}
+
+.icon-box {
+    width: 70px;
+    height: 70px;
+    background: #e8f7d2;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    font-size: 35px;
+    color: #79b738;
+}
+
+.large-card .icon-box {
+    background: #e2ebff;
+    color: #4c6bff !important;
+}
+
+.team-section {
+    background: #f4f7ff;
+}
+
+.team-card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+}
+
+.team-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+}
+
+.team-info {
+    background: #002b5b;
+    padding: 20px;
+}

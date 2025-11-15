@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Market Layout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="themes.css">
+    <link rel="stylesheet" href="contact.css">
+    
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a href="#" class="navbar-brand">Thememarket</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a href="home.html" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown mx-3 hover-dropdown">
+                        <a class="nav-link text-white active" href="themes.html" role="button">
+                        Themes
+                        </a>
+
+                        <ul class="dropdown-menu custom-dropdown shadow">
+                        <li><a class="dropdown-item" href="#">Business Themes</a></li>
+                        <li><a class="dropdown-item" href="#">Portfolio Themes</a></li>
+                        <li><a class="dropdown-item" href="#">Blog Themes</a></li>
+                        <li><a class="dropdown-item" href="#">E-Commerce Themes</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown mx-3 hover-dropdown" >
+                        <a class="nav-link text-white" href="templates.html" role="button" >
+                            Templates
+                        </a>
+
+                        <ul class="dropdown-menu custom-dropdown shadow">
+                            <li><a class="dropdown-item" href="#">HTML Templates</a></li>
+                            <li><a class="dropdown-item" href="#">Landing Page Templates</a></li>
+                            <li><a class="dropdown-item" href="#">UI Kits</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="navbar-icons">
+                <i class="bi bi-person-circle openModalBtn" style="margin-right: 5px;"></i>
+                <a href="cart.html" class="cart-wrapper"><i class="bi bi-cart-fill cartBtns" style="margin-left: 10px;"></i> <span class="cart-badge d-none">4</span></a>
+            </div>
+        </div>
+    </nav>
+    <script>
+        document.querySelector(".cartBtns").addEventListener("click", () => {
+    document.querySelector(".cart-badge").classList.remove("d-none");
+});
+    </script>
+
+     <div id="signinModal" class="signin-modal">
+
+    <div class="signin-content">
+
+        <button class="close-btn"><i class="bi bi-x-lg"></i></button>
+
+        <h2 class="text-center fw-bold mb-4">Sign in</h2>
+
+        <input type="text" class="form-control mb-3" placeholder="Full name">
+        <input type="email" class="form-control mb-3" placeholder="Email">
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">
+                I understood the <a href="#">terms & policy.</a>
+            </label>
+        </div>
+
+        <button class="btn btn-success w-100 py-2 mb-3">Create Account</button>
+
+        <div class="divider">or</div>
+
+        <button class="google-btn w-100 py-2 mb-4">
+            <i class="bi bi-google"></i> Sign in with Google
+        </button>
+
+        <p class="text-center mt-3">
+            Already have an account? <a href="#" class="text-danger">Log in</a>
+        </p>
+
+    </div>
+
+    <div class="signin-left"></div>
+
+</div>
+
+<script>
+    const modal = document.getElementById("signinModal");
+    const openBtn = document.querySelector(".openModalBtn");
+    const closeBtn = document.querySelector(".close-btn");
+
+    openBtn.onclick = () => modal.classList.add("show");
+    closeBtn.onclick = () => modal.classList.remove("show");
+
+    window.onclick = (e) => {
+        if (e.target === modal) modal.classList.remove("show");
+    };
+</script>
+
+
+   <div class="container py-5 hero-content">
+    <div class="row">
+        <div class="col-md-6">
+            <h1 style="color: blue;font-size: 3rem;font-weight: bold;">WordPress <span style="color:blueviolet;font-size: 3rem;">Themes</span></h1>
+            <p class="para">Discover preium WordPress themes crafted by top designers and developers. Each theme is carefully reviewed for quality, performance, and design excellence</p>
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Search for WordPress, E commerce...">
+                <button class="search-btn">Search</button>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <img src="images/89368199915f55d5ed120e1c65a0ef9c.jpg" alt="image 1" style="max-height: 400px;">
+        </div>
+    </div>
+   </div>
+   <hr>
+
+   <div class="container py-5">
+               <h4 style="text-align: center;font-weight:bold;">Website templates compatible with</h4>
+               <h4 style="text-align: center;font-weight: bold;">WooCommerce started by best sellers</h4>
+    
+    <div class="d-flex justify-content-center align-items-center gap-3 mb-5 mt-5">
+
+        
+        <div class="sort-dropdown">
+            <button id="sortBtn" class="sort-btn">
+                Best Sellers
+                <span class="arrow">▾</span>
+            </button>
+
+            <ul id="sortMenu" class="sort-menu">
+                <li data-filter="best">Best Sellers</li>
+                <li data-filter="popular">Most Popular</li>
+                <li data-filter="new">Newest First</li>
+                <li data-filter="low">Price, Low to High</li>
+                <li data-filter="high">Price, High to Low</li>
+            </ul>
+        </div>
+
+         
+        <div class="toggle-pill" role="tablist" aria-label="Time filter" style="margin-left: 100px;background-color: white;">
+            <button id="gridBtn" class="active"><i class="bi bi-grid-3x3"></i></button>
+            <button id="listBtn"><i class="bi bi-list"></i></button>
+        </div>
+    </div>
+
+
+    
+    <div class="row">
+
+        <div class="col-md-3">
+
+            <h3 class="mb-4">Filters</h3>
+
+            <div class="filter-box">
+                <div class="filter-header">Category <span class="filter-arrow">▾</span></div>
+                <ul class="filter-menu">
+                    <li><input type="radio" style="margin-right: 10px;">Business</li>
+                    <li><input type="radio" style="margin-right: 10px;">Portfolio</li>
+                    <li><input type="radio" style="margin-right: 10px;">Blog</li>
+                    <li><input type="radio" style="margin-right: 10px;">E-Commerce</li>
+                    <li><input type="radio" style="margin-right: 10px;">Landing Page</li>
+                </ul>
+            </div>
+
+            <div class="filter-box">
+                <div class="filter-header">Price <span class="filter-arrow">▾</span></div>
+                <ul class="filter-menu">
+                    <li><input type="radio" style="margin-right: 10px;">$500-$1000</li>
+                    <li><input type="radio" style="margin-right: 10px;">$1500-$1800</li>
+                    <li><input type="radio" style="margin-right: 10px;">$2000-$2250</li>
+                    <li><input type="radio" style="margin-right: 10px;">$2250-$2800</li>
+                </ul>
+            </div>
+
+            <div class="filter-box">
+                <div class="filter-header">Rating <span class="filter-arrow">▾</span></div>
+                <ul class="filter-menu">
+                    <li><input type="radio" style="margin-right: 10px;">5 Stars</li>
+                    <li><input type="radio" style="margin-right: 10px;">4 Stars</li>
+                    <li><input type="radio" style="margin-right: 10px;">3 Stars</li>
+                </ul>
+            </div>
+
+            <div class="filter-box">
+                <div class="filter-header">Features <span class="filter-arrow">▾</span></div>
+                <ul class="filter-menu">
+                    <li><input type="radio" style="margin-right: 10px;">Responsive Design</li>
+                     <li><input type="radio" style="margin-right: 10px;">One Page</li>
+                      <li><input type="radio" style="margin-right: 10px;">Dark Mode</li>
+                       <li><input type="radio" style="margin-right: 10px;">Page Builder</li>
+                        <li><input type="radio" style="margin-right: 10px;">WooCommerce</li>
+                </ul>
+            </div>
+
+            <div class="filter-box">
+                <div class="filter-header">Compatibility <span class="filter-arrow">▾</span></div>
+                <ul class="filter-menu">
+                    <li><input type="radio" style="margin-right: 10px;">WordPress 6.0+</li>
+                     <li><input type="radio" style="margin-right: 10px;">WordPress 5.8+</li>
+                      <li><input type="radio" style="margin-right: 10px;">Gutenberg</li>
+                       <li><input type="radio" style="margin-right: 10px;">Classic Editor</li>
+                </ul>
+            </div>
+
+        </div>
+
+    <div class="col-md-9">
+
+        <div id="gridView" class="row g-4">
+                <div class="col-md-6 ">
+                    <div class="tf-card">
+                        <div class="tf-img-box">
+                            <img src="images/89368199915f55d5ed120e1c65a0ef9c.jpg" class="img-fluid" alt="image 1">
+                        </div>
+                        <div class="tf-content">
+                            <h5 class="tf-title text-center">Flatsome - Multi-Purpose</h5>
+                            <p class="tf-author text-center">by UX-themes</p>
+                            <hr class="mt-3 mb-3">
+                            <div class="row p-2">
+                                <div class="col-md-6"> 
+                                    <div class="d-flex" style="flex-direction: column;justify-content: flex-start;text-align: left;">
+                                        <p class="tf-price">$12</p>
+                                        <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>6</span></p>
+                                        <p class="text-muted mt-0">205 Sales</p>
+                                    </div>
+                                </div>
+                            <div class="col-md-6"> 
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <button class="btn btn-outline-secondary tf-cart-btn cartBtn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                        <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tf-card">
+                        <div class="tf-img-box">
+                            <img src="images/c768a587-fba9-401a-bbbd-76d475719f4f-cover.png" class="img-fluid" alt="image 2">
+                        </div>
+                        <div class="tf-content">
+                            <h5 class="tf-title text-center">Avada - Website Builder For</h5>
+                            <p class="tf-author text-center">by UX-themes</p>
+                            <hr class="mt-3 mb-3">
+                            <div class="row p-2">
+                                <div class="col-md-6"> 
+                                    <div class="d-flex" style="flex-direction: column;justify-content: flex-start;text-align: left;">
+                                        <p class="tf-price">$19</p>
+                                        <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>6</span></p>
+                                        <p class="text-muted mt-0">205 Sales</p>
+                                    </div>
+                                </div>
+                            <div class="col-md-6"> 
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <button class="btn btn-outline-secondary tf-cart-btn cartBtn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                        <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tf-card">
+                        <div class="tf-img-box">
+                            <img src="images/1697093329431.jpeg" class="img-fluid" alt="image 3">
+                        </div>
+                        <div class="tf-content">
+                            <h5 class="tf-title text-center">Food Delivery Website</h5>
+                            <p class="tf-author text-center">by UX-themes</p>
+                            <hr class="mt-3 mb-3">
+                            <div class="row p-2">
+                                <div class="col-md-6"> 
+                                    <div class="d-flex" style="flex-direction: column;justify-content: flex-start;text-align: left;">
+                                        <p class="tf-price">$25</p>
+                                        <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>6</span></p>
+                                        <p class="text-muted mt-0">205 Sales</p>
+                                    </div>
+                                </div>
+                            <div class="col-md-6"> 
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <button class="btn btn-outline-secondary tf-cart-btn cartBtn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                        <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="col-md-6">
+                    <div class="tf-card">
+                        <div class="tf-img-box">
+                            <img src="images/hqdefault.jpg" class="img-fluid" alt="image 4">
+                        </div>
+                        <div class="tf-content">
+                            <h5 class="tf-title text-center">Food Delivery Website</h5>
+                            <p class="tf-author text-center">by UX-themes</p>
+                            <hr class="mt-3 mb-3">
+                            <div class="row p-2">
+                                <div class="col-md-6"> 
+                                    <div class="d-flex" style="flex-direction: column;justify-content: flex-start;text-align: left;">
+                                        <p class="tf-price">$12</p>
+                                        <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>6</span></p>
+                                        <p class="text-muted mt-0">205 Sales</p>
+                                    </div>
+                                </div>
+                            <div class="col-md-6"> 
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <button class="btn btn-outline-secondary tf-cart-btn cartBtn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                        <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tf-card">
+                        <div class="tf-img-box">
+                            <img src="images/website-template-business-marketing.jpg" class="img-fluid" alt="image 5">
+                        </div>
+                        <div class="tf-content">
+                            <h5 class="tf-title text-center">Uncode - Portfolio</h5>
+                            <p class="tf-author text-center">by UX-themes</p>
+                            <hr class="mt-3 mb-3">
+                            <div class="row p-2">
+                                <div class="col-md-6"> 
+                                    <div class="d-flex" style="flex-direction: column;justify-content: flex-start;text-align: left;">
+                                        <p class="tf-price">$12</p>
+                                        <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>6</span></p>
+                                        <p class="text-muted mt-0">205 Sales</p>
+                                    </div>
+                                </div>
+                            <div class="col-md-6"> 
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <button class="btn btn-outline-secondary tf-cart-btn cartBtn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                        <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tf-card">
+                        <div class="tf-img-box">
+                            <img src="images/1_pvOsQNIeaVNYB-CPJUU8Ug@2x.jpg" class="img-fluid" alt="image 6">
+                        </div>
+                        <div class="tf-content">
+                            <h5 class="tf-title text-center">E - Commerce Website</h5>
+                            <p class="tf-author text-center">by UX-themes</p>
+                            <hr class="mt-3 mb-3">
+                            <div class="row p-2">
+                                <div class="col-md-6"> 
+                                    <div class="d-flex" style="flex-direction: column;justify-content: flex-start;text-align: left;">
+                                        <p class="tf-price">$12</p>
+                                        <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>6</span></p>
+                                        <p class="text-muted mt-0">205 Sales</p>
+                                    </div>
+                                </div>
+                            <div class="col-md-6"> 
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <button class="btn btn-outline-secondary tf-cart-btn cartBtn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                        <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+
+            <div id="listView" class="list-group d-none">
+                <div class="col-md-12 mb-4">
+                    <div class="tf-card d-flex" style="flex-direction: row;">
+                        <div class="tf-img-box col-md-5 ">
+                            <img src="images/328afcdf-a9e9-4558-aa2d-7826291d57c6-cover.png" class="img-fluid" alt="image 1">
+                        </div>
+                        <div class="tf-content col-md-4 text-center " style="border-right: 2px solid lightgray;">
+                            <h6 class="tf-title mt-3 fs-6 mb-3">Nexus - Modern Business Theme</h6>
+                            <p class="tf-author">by UX-themes</p>
+                            <p>1 Selling Theme</p>
+                            <p>Best Customer Support</p>
+                            <p>New Features</p>
+                        </div>
+                        <div class="tf-content col-md-3 p-2 mt-5 text-center" style="position: relative;">
+                            <div class="d-flex" style="flex-direction: column;">
+                                <div style="position: absolute;top:-40px;right: 20px;"><i class="bi bi-suit-heart" style="cursor:pointer"></i></div>
+                                <p class="tf-price">$99</p>
+                                <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>(26.4K)</span></p>
+                                <p class="text-muted mt-0">205 Sales</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <button class="btn btn-outline-secondary tf-cart-btn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-4">
+                    <div class="tf-card d-flex" style="flex-direction: row;">
+                        <div class="tf-img-box col-md-5 ">
+                            <img src="images/2ea6555b-1d34-4ded-b935-41a38b8f96a7-cover.png" class="img-fluid" alt="image 2">
+                        </div>
+                        <div class="tf-content col-md-4 text-center " style="border-right: 2px solid lightgray;">
+                            <h6 class="tf-title mt-3 fs-6 mb-3">Flatsome- Multi-Purpose</h6>
+                            <p class="tf-author">by UX-themes</p>
+                            <p>1 Selling Theme</p>
+                            <p>Best Customer Support</p>
+                            <p>New Features</p>
+                        </div>
+                        <div class="tf-content col-md-3 p-2 mt-5 text-center" style="position: relative;">
+                            <div class="d-flex" style="flex-direction: column;">
+                                <div style="position: absolute;top:-40px;right: 20px;"><i class="bi bi-suit-heart" style="cursor:pointer"></i></div>
+                                <p class="tf-price">$129</p>
+                                <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>(26.4K)</span></p>
+                                <p class="text-muted mt-0">205 Sales</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <button class="btn btn-outline-secondary tf-cart-btn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-4">
+                    <div class="tf-card d-flex" style="flex-direction: row;">
+                        <div class="tf-img-box col-md-5 ">
+                            <img src="images/1_pvOsQNIeaVNYB-CPJUU8Ug@2x.jpg" class="img-fluid" alt="image 3">
+                        </div>
+                        <div class="tf-content col-md-4 text-center " style="border-right: 2px solid lightgray;">
+                            <h6 class="tf-title mt-3 fs-6 mb-3">Responsive Multi-Purpose</h6>
+                            <p class="tf-author">by UX-themes</p>
+                            <p>1 Selling Theme</p>
+                            <p>Best Customer Support</p>
+                            <p>New Features</p>
+                        </div>
+                        <div class="tf-content col-md-3 p-2 mt-5 text-center" style="position: relative;">
+                            <div class="d-flex" style="flex-direction: column;">
+                                <div style="position: absolute;top:-40px;right: 20px;"><i class="bi bi-suit-heart" style="cursor:pointer"></i></div>
+                                <p class="tf-price">$12</p>
+                                <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>(26.4K)</span></p>
+                                <p class="text-muted mt-0">205 Sales</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <button class="btn btn-outline-secondary tf-cart-btn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-4">
+                    <div class="tf-card d-flex" style="flex-direction: row;">
+                        <div class="tf-img-box col-md-5 ">
+                            <img src="images/89368199915f55d5ed120e1c65a0ef9c.jpg" class="img-fluid" alt="image 4">
+                        </div>
+                        <div class="tf-content col-md-4 text-center " style="border-right: 2px solid lightgray;">
+                            <h6 class="tf-title mt-3 fs-6 mb-3">Food Delivery Website</h6>
+                            <p class="tf-author">by UX-themes</p>
+                            <p>1 Selling Theme</p>
+                            <p>Best Customer Support</p>
+                            <p>New Features</p>
+                        </div>
+                        <div class="tf-content col-md-3 p-2 mt-5 text-center" style="position: relative;">
+                            <div class="d-flex" style="flex-direction: column;">
+                                <div style="position: absolute;top:-40px;right: 20px;"><i class="bi bi-suit-heart" style="cursor:pointer"></i></div>
+                                <p class="tf-price">$12</p>
+                                <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>(26.4K)</span></p>
+                                <p class="text-muted mt-0">205 Sales</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <button class="btn btn-outline-secondary tf-cart-btn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-4">
+                    <div class="tf-card d-flex" style="flex-direction: row;">
+                        <div class="tf-img-box col-md-5 ">
+                            <img src="images/website-template-business-marketing.jpg" class="img-fluid" alt="image 5">
+                        </div>
+                        <div class="tf-content col-md-4 text-center " style="border-right: 2px solid lightgray;">
+                            <h6 class="tf-title mt-3 fs-6 mb-3">Uncode - Creative Multiuse</h6>
+                            <p class="tf-author">by UX-themes</p>
+                            <p>1 Selling Theme</p>
+                            <p>Best Customer Support</p>
+                            <p>New Features</p>
+                        </div>
+                        <div class="tf-content col-md-3 p-2 mt-5 text-center" style="position: relative;">
+                            <div class="d-flex" style="flex-direction: column;">
+                                <div style="position: absolute;top:-40px;right: 20px;"><i class="bi bi-suit-heart" style="cursor:pointer"></i></div>
+                                <p class="tf-price">$12</p>
+                                <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>(26.4K)</span></p>
+                                <p class="text-muted mt-0">205 Sales</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <button class="btn btn-outline-secondary tf-cart-btn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-4">
+                    <div class="tf-card d-flex" style="flex-direction: row;">
+                        <div class="tf-img-box col-md-5 ">
+                            <img src="images/1697093329431.jpeg" class="img-fluid" alt="image 6">
+                        </div>
+                        <div class="tf-content col-md-4 text-center " style="border-right: 2px solid lightgray;">
+                            <h6 class="tf-title mt-3 fs-6 mb-3">Uncode - Creative Multiuse</h6>
+                            <p class="tf-author">by UX-themes</p>
+                            <p>1 Selling Theme</p>
+                            <p>Best Customer Support</p>
+                            <p>New Features</p>
+                        </div>
+                        <div class="tf-content col-md-3 p-2 mt-5 text-center" style="position: relative;">
+                            <div class="d-flex" style="flex-direction: column;">
+                                <div style="position: absolute;top:-40px;right: 20px;"><i class="bi bi-suit-heart" style="cursor:pointer"></i></div>
+                                <p class="tf-price">$12</p>
+                                <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>(26.4K)</span></p>
+                                <p class="text-muted mt-0">205 Sales</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <button class="btn btn-outline-secondary tf-cart-btn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-4">
+                    <div class="tf-card d-flex" style="flex-direction: row;">
+                        <div class="tf-img-box col-md-5 ">
+                            <img src="images/hero-header-travel-agency-1024x683.jpg" class="img-fluid" alt="image 7">
+                        </div>
+                        <div class="tf-content col-md-4 text-center " style="border-right: 2px solid lightgray;">
+                            <h6 class="tf-title mt-3 fs-6 mb-3">Ultimate eCommerce</h6>
+                            <p class="tf-author">by UX-themes</p>
+                            <p>1 Selling Theme</p>
+                            <p>Best Customer Support</p>
+                            <p>New Features</p>
+                        </div>
+                        <div class="tf-content col-md-3 p-2 mt-5 text-center" style="position: relative;">
+                            <div class="d-flex" style="flex-direction: column;">
+                                <div style="position: absolute;top:-40px;right: 20px;"><i class="bi bi-suit-heart" style="cursor:pointer"></i></div>
+                                <p class="tf-price">$12</p>
+                                <p class="tf-rating mb-0" >⭐⭐⭐⭐<i class="bi bi-star"></i><span>(26.4K)</span></p>
+                                <p class="text-muted mt-0">205 Sales</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <button class="btn btn-outline-secondary tf-cart-btn"><i class="bi bi-cart3 fs-5" style="color:rgb(10, 10, 54);"></i></button>
+                                <button class="btn btn-outline-secondary tf-preview-btn">Live Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="cartOverlay" class="cart-overlay"></div>
+
+<!-- Cart Popup -->
+<div id="cartPopup" class="cart-popup">
+
+    <div class="check-icon">✔</div>
+
+    <h2 class="popup-title">Item added to your cart</h2>
+    
+    <div class="popup-content d-flex align-items-center">
+        <img src="images/65343-big.jpg" class="popup-thumb" alt="Product">
+
+        <div class="ms-5" style="text-align: left;">
+            <h3 class="popup-price">$19</h3>
+            <p class="popup-info">License : Regular</p>
+            <p class="popup-info">Support: 6 month support</p>
+        </div>
+    </div>
+
+    <div class="popup-buttons mt-3 d-flex justify-content-between">
+        <button class="btn btn-outline-dark px-4 py-2 btn1" id="closePopup">
+            Keep Browsing
+        </button>
+
+        <button class="btn btn-success px-4 py-2 btn1" onclick="window.location.href='cart.html'">
+            Go to Checkout
+        </button>
+    </div>
+
+</div>
+
+    
+
+<script>
+        document.getElementById("sortBtn").onclick = () => {
+            document.getElementById("sortMenu").classList.toggle("show-menu");
+        };
+
+        document.addEventListener("click", function (e) {
+            if (!e.target.closest(".sort-dropdown")) {
+                document.getElementById("sortMenu").classList.remove("show-menu");
+            }
+        });
+
+        document.querySelectorAll("#sortMenu li").forEach(item => {
+            item.addEventListener("click", function () {
+                const filter = this.getAttribute("data-filter");
+
+                document.getElementById("sortBtn").innerHTML = this.innerText + " ▾";
+
+                document.querySelectorAll(".card-item").forEach(card => {
+                    card.style.display =
+                        card.getAttribute("data-type") === filter ? "block" : "none";
+                });
+            });
+        });
+
+        document.getElementById("gridBtn").onclick = function () {
+            this.classList.add("active");
+            document.getElementById("listBtn").classList.remove("active");
+            document.getElementById("gridView").classList.remove("d-none");
+            document.getElementById("listView").classList.add("d-none");
+        };
+
+        document.getElementById("listBtn").onclick = function () {
+            this.classList.add("active");
+            document.getElementById("gridBtn").classList.remove("active");
+            document.getElementById("gridView").classList.add("d-none");
+            document.getElementById("listView").classList.remove("d-none");
+        };
+
+        document.querySelectorAll('.bi-suit-heart').forEach(function (heart) {
+            heart.addEventListener('click', function () {
+                this.classList.toggle('bi-suit-heart-fill');
+                this.classList.toggle('bi-suit-heart');
+
+                this.style.color = this.classList.contains('bi-suit-heart-fill') ? "red" : "black";
+            });
+        });
+
+  document.querySelectorAll(".cartBtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.getElementById("cartOverlay").style.display = "block";
+        document.getElementById("cartPopup").classList.add("show");
+    });
+});
+
+// close button
+document.getElementById("closePopup").onclick = () => {
+    document.getElementById("cartOverlay").style.display = "none";
+    document.getElementById("cartPopup").classList.remove("show");
+};
+
+// click outside popup
+document.getElementById("cartOverlay").onclick = (e) => {
+    if (e.target === document.getElementById("cartOverlay")) {
+        document.getElementById("cartOverlay").style.display = "none";
+        document.getElementById("cartPopup").classList.remove("show");
+    }
+};
+
+</script>
+
+
+
+
+<div class="container text-center mt-5 text-white py-5" style="background-color:#361d52;">
+    <h2 style="margin-bottom: 20px;font-size: 2.5rem;">Stay Updated</h2>
+    <p style="margin-bottom: 20px;font-size: 1.2rem;">Get the latest themes, exclusive deals, and design inspiration delivered to your inbo weekly</p>
+    <input type="text" placeholder="enter your email" style="width: 400px;" class="subscribe-input">
+    <button class="sub-btn">Subscribe</button> <br>
+    <p style="margin-top: 10px;font-size: 1.1rem;">By subscribing, you agree to our Privacy Policy and consent to receive updates</p>
+</div>
+
+<div class=" container text-center pt-5">
+        <h2 class="section-title mb-3">What Our Cutomers Say</h2>
+        <p class="mb-5 fs-4">Join thousands of satisfied customers</p>
+    
+    <div class="container mt-5">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="https://i.pravatar.cc/100?img=47" class="profile-img">
+                        <div>
+                            <h6 class="fw-bold fs-5">Sarah Johnson</h6>
+                            <p>Web Developer</p>
+                        </div>
+                    </div>
+
+                    <div class="stars mt-3 mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+
+                    <p>
+                        The quality of themes on this marketplace is outstanding. 
+                        I've built over 20 client sites using templates from here 
+                        and they never disappoint.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="https://i.pravatar.cc/100?img=12" class="profile-img">
+                        <div>
+                            <h6 class="fw-bold fs-5">Michael Chen</h6>
+                            <p>Agency Owner</p>
+                        </div>
+                    </div>
+
+                    <div class="stars mt-3 mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+
+                    <p>
+                        As an agency, we rely on high-quality templates to deliver 
+                        projects quickly. The variety and quality here are 
+                        unmatched in the industry.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="https://i.pravatar.cc/100?img=32" class="profile-img">
+                        <div>
+                            <h6 class="fw-bold fs-5">Emily Rodriguez</h6>
+                            <p>Freelance Designer</p>
+                        </div>
+                    </div>
+
+                    <div class="stars mt-3 mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+
+                    <p>
+                        I love how easy it is to customize these themes. 
+                        The documentation is excellent and the support from authors is fantastic.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer class="footer-section text-white pt-5 pb-4 mt-5">
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-md-5 mb-4">
+                <h3 class="footer-logo" style="font-family: serif;font-style: italic;">ThemeMarket</h3>
+                <ul class="list-unstyled mt-3">
+                    <li><a href="#" class="footer-link">All Items</a></li>
+                    <li><a href="#" class="footer-link">WordPress Themes</a></li>
+                    <li><a href="#" class="footer-link">HTML Templates</a></li>
+                    <li><a href="#" class="footer-link">UI Templates</a></li>
+                    <li><a href="#" class="footer-link">Plugins</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-2 mb-4">
+                <h6 class="footer-title" style="text-decoration: underline;">Company</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">About</a></li>
+                    <li><a href="#" class="footer-link">Careers</a></li>
+                    <li><a href="#" class="footer-link">Contact</a></li>
+                    <li><a href="#" class="footer-link">Press</a></li>
+                    <li><a href="#" class="footer-link">Blog</a></li>
+                </ul>
+            </div>
+
+            <!-- Support Column -->
+            <div class="col-md-2 mb-4">
+                <h6 class="footer-title" style="text-decoration: underline;">Support</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Help Center</a></li>
+                    <li><a href="#" class="footer-link">Documentation</a></li>
+                    <li><a href="#" class="footer-link">Forums</a></li>
+                    <li><a href="#" class="footer-link">Contact Support</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="footer-title" style="text-decoration: underline;">Legal</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Terms of Service</a></li>
+                    <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                    <li><a href="#" class="footer-link">License Agreement</a></li>
+                </ul>
+
+                <div class="social-icons mt-5">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="text-center mt-3">
+           <small>© 2025 ThemeMarket. All rights reserved.</small> 
+        </div>
+
+    </div>
+</footer>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
